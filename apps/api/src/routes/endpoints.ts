@@ -91,7 +91,7 @@ endpointsRouter.post('/:id/test', async (req, res, next) => {
     };
     const [type, body] = sample[e.provider];
     const raw = Buffer.from(JSON.stringify(body));
-    const r = await storeAndEnqueue(e.id, raw, { 'content-type': 'application/json', 'x-hookpost-test': '1' }, `evt_test_${nonce}_${sha256(raw).slice(0, 6)}`, type);
+    const r = await storeAndEnqueue(req.user!.id, e.id, raw, { 'content-type': 'application/json', 'x-hookpost-test': '1' }, `evt_test_${nonce}_${sha256(raw).slice(0, 6)}`, type);
     res.status(202).json({ status: 'queued', id: (r as any).id });
   } catch (e) { next(e); }
 });
